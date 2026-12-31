@@ -21,7 +21,7 @@ layout_mode = 2
 theme_override_colors/font_outline_color = Color(0.11, 0.1, 0.125, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 26
-text = "Velocidad de la espada: 0 px/s"
+text = "Espada: 0 px/s"
 
 [node name="Barra" type="ProgressBar" parent="Margen/Lista"]
 unique_name_in_owner = true
@@ -38,3 +38,10 @@ theme_override_colors/font_outline_color = Color(0.11, 0.1, 0.125, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 26
 text = "Último golpe: 0   Mejor: 0"
+
+[node name="Ayuda" type="Label" parent="Margen/Lista"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.11, 0.1, 0.125, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Cambiar de arma: Q / E o LB / RB"

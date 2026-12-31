@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://armas/arma_encadenada.gd" id="1"]
-[ext_resource type="Texture2D" path="res://armas/eslabon.svg" id="2"]
+[ext_resource type="Texture2D" path="res://armas/cadena/eslabon.png" id="2"]
 
 [sub_resource type="Curve" id="ancho_estela"]
 _data = [Vector2(0, 0), 0.0, 1.0, 0, 0, Vector2(1, 1), 1.0, 0.0, 0, 0]
@@ -37,7 +37,8 @@ joint_mode = 2
 
 [node name="Cabeza" type="Node2D" parent="."]
 
-[node name="FiloBase" type="Marker2D" parent="Cabeza"]
+[node name="Dibujo" type="Sprite2D" parent="Cabeza"]
+scale = Vector2(0.4, 0.4)
+centered = false
 
-[node name="FiloPunta" type="Marker2D" parent="Cabeza"]
-position = Vector2(80, 0)
+[node name="Filo" type="Node2D" parent="Cabeza"]

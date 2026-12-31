@@ -5,6 +5,8 @@
 [ext_resource type="SpriteFrames" path="res://jugador/sprites/chico.tres" id="3"]
 [ext_resource type="PackedScene" path="res://armas/espada/espada.tscn" id="4"]
 [ext_resource type="Script" path="res://jugador/camara.gd" id="5"]
+[ext_resource type="PackedScene" path="res://armas/guadana/guadana.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://armas/kunai/kunai.tscn" id="7"]
 
 [sub_resource type="CircleShape2D" id="colision"]
 radius = 22.0
@@ -13,6 +15,7 @@ radius = 22.0
 motion_mode = 1
 script = ExtResource("1")
 datos = ExtResource("2")
+armas = Array[PackedScene]([ExtResource("4"), ExtResource("6"), ExtResource("7")])
 
 [node name="Sombra" type="Polygon2D" parent="."]
 color = Color(0, 0, 0, 0.25)

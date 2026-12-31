@@ -2,6 +2,8 @@ class_name ArmaDatos
 extends Resource
 ## Todos los valores de un arma encadenada. Se pueden cambiar con el juego en marcha.
 
+@export var nombre := ""
+
 @export_group("Cadena")
 @export_range(40.0, 800.0, 1.0, "suffix:px") var largo := 230.0
 @export_range(2, 40) var eslabones := 12
@@ -19,6 +21,8 @@ extends Resource
 @export var velocidad_tope := 2600.0
 ## Rapidez con la que la hoja se alinea con la cadena.
 @export var giro_hoja := 30.0
+## Para hojas con un solo lado: les da la vuelta para que el filo vaya siempre por delante.
+@export var voltear_con_giro := false
 
 @export_group("Giro")
 ## Correr en curva hace girar el arma. Vueltas del arma por cada vuelta del jugador.

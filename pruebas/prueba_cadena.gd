@@ -9,7 +9,14 @@ var _fallos := 0
 
 
 func _init() -> void:
-	var datos: ArmaDatos = load("res://armas/espada/espada.tres")
+	for arma: String in ["espada", "guadana", "kunai"]:
+		_probar(load("res://armas/%s/%s.tres" % [arma, arma]))
+	print("FALLOS: %d" % _fallos if _fallos else "TODO BIEN")
+	quit(1 if _fallos else 0)
+
+
+func _probar(datos: ArmaDatos) -> void:
+	print("\n== %s" % datos.nombre)
 	var recta := _simular(datos, func(_t: float) -> Vector2: return Vector2.RIGHT)
 	var circulos := _simular(datos, func(t: float) -> Vector2: return Vector2.from_angle(t * 5.0))
 	var amplios := _simular(datos, func(t: float) -> Vector2: return Vector2.from_angle(t * -2.5))
@@ -37,8 +44,6 @@ func _init() -> void:
 			"en círculos con teclado debería pegar bastante más que en recta")
 	_comprobar(datos.dano(1.0) > datos.dano(0.5) and datos.dano(0.5) > datos.dano(0.0),
 			"más velocidad debe dar más daño")
-	print("FALLOS: %d" % _fallos if _fallos else "TODO BIEN")
-	quit(1 if _fallos else 0)
 
 
 func _comprobar(correcto: bool, mensaje: String) -> void:

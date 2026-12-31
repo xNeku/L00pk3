@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvf5cs7a0v752"
-path="res://.godot/imported/eslabon.svg-018687440405784d468a4cc60c4086f0.ctex"
+uid="uid://dkkjvns0ft651"
+path="res://.godot/imported/kunai.png-7a838e149a048bfb03b4aa22fca4a0d1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://armas/eslabon.svg"
-dest_files=["res://.godot/imported/eslabon.svg-018687440405784d468a4cc60c4086f0.ctex"]
+source_file="res://armas/kunai/kunai.png"
+dest_files=["res://.godot/imported/kunai.png-7a838e149a048bfb03b4aa22fca4a0d1.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

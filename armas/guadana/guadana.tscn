@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://armas/arma_encadenada.tscn" id="1"]
+[ext_resource type="Resource" path="res://armas/guadana/guadana.tres" id="2"]
+[ext_resource type="Texture2D" path="res://armas/guadana/guadana.png" id="3"]
+
+[node name="Guadana" instance=ExtResource("1")]
+datos = ExtResource("2")
+
+[node name="Dibujo" parent="Cabeza" index="0"]
+texture = ExtResource("3")
+offset = Vector2(-40, -90)
+
+[node name="Enganche" type="Marker2D" parent="Cabeza/Filo" index="0"]
+
+[node name="Base" type="Marker2D" parent="Cabeza/Filo" index="1"]
+position = Vector2(160, 0)
+
+[node name="Medio" type="Marker2D" parent="Cabeza/Filo" index="2"]
+position = Vector2(160, 44)
+
+[node name="Punta" type="Marker2D" parent="Cabeza/Filo" index="3"]
+position = Vector2(116, 98)

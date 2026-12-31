@@ -15,7 +15,7 @@ func _process(_delta: float) -> void:
 	_barra.value = arma.fuerza
 	if arma.datos.color_por_fuerza:
 		_barra.modulate = arma.datos.color_por_fuerza.sample(arma.fuerza)
-	_velocidad.text = "Velocidad de la espada: %d px/s" % arma.rapidez()
+	_velocidad.text = "%s: %d px/s" % [arma.datos.nombre, arma.rapidez()]
 
 
 func al_golpear(golpe: Golpe) -> void:

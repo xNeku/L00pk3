@@ -14,3 +14,4 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 0.88, 0.35, 1, 1, 0.5, 0.15, 1, 1, 0.2,
 script = ExtResource("1")
 curva_dano = SubResource("curva")
 color_por_fuerza = SubResource("colores")
+nombre = "Espada"

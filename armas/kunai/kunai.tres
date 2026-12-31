@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ArmaDatos" format=3]
+
+[ext_resource type="Script" path="res://armas/arma_datos.gd" id="1"]
+
+[sub_resource type="Curve" id="curva"]
+_data = [Vector2(0, 0), 0.0, 0.4, 0, 0, Vector2(1, 1), 1.8, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="colores"]
+offsets = PackedFloat32Array(0, 0.35, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.88, 0.35, 1, 1, 0.5, 0.15, 1, 1, 0.2, 0.2, 1)
+
+[resource]
+script = ExtResource("1")
+curva_dano = SubResource("curva")
+color_por_fuerza = SubResource("colores")
+nombre = "Kunai"
+largo = 200.0
+eslabones = 10
+peso = 0.6
+rozamiento = 0.5
+latigazo = 1.0
+giro_hoja = 45.0
+ganancia_giro = 1.5
+agarre_giro = 8.0
+dano_minimo = 3.0
+dano_maximo = 45.0
+grosor_filo = 10.0
+espera_por_objetivo = 0.12

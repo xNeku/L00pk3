@@ -2,8 +2,13 @@ class_name ArmaEncadenada
 extends Node2D
 ## Base de todas las armas: mueve la cadena, detecta golpes y la dibuja.
 ## Cada arma es una escena heredada de arma_encadenada.tscn con su ArmaDatos.
+## La zona que golpea es la línea que une, en orden, los Marker2D de Cabeza/Filo.
 
 signal golpe_dado(golpe: Golpe)
+
+## Velocidad de giro (px/s) a partir de la que la hoja se da la vuelta.
+const VELOCIDAD_VOLTEO := 300.0
+const DURACION_VOLTEO := 0.1
 
 @export var datos: ArmaDatos
 
@@ -14,8 +19,10 @@ var fuerza := 0.0
 
 var _cadena := SimuladorCadena.new()
 var _ancla := Vector2.ZERO
+var _velocidad_ancla := Vector2.ZERO
 var _angulo := 0.0
 var _reloj := 0.0
+var _lado := 1.0
 ## Golpeable (id) -> momento en que se le puede volver a dar.
 var _esperas: Dictionary[int, float] = {}
 
@@ -23,8 +30,7 @@ var _esperas: Dictionary[int, float] = {}
 @onready var _eslabones: Line2D = $Eslabones
 @onready var _estela: Line2D = $Estela
 @onready var _cabeza: Node2D = $Cabeza
-@onready var _filo_base: Marker2D = $Cabeza/FiloBase
-@onready var _filo_punta: Marker2D = $Cabeza/FiloPunta
+@onready var _filo: Node2D = $Cabeza/Filo
 
 
 func _ready() -> void:
@@ -43,7 +49,8 @@ func _physics_process(delta: float) -> void:
 
 	var ancla_anterior := _ancla
 	_ancla = global_position
-	_cadena.impulsar((_ancla - ancla_anterior) / delta, delta, datos)
+	_velocidad_ancla = (_ancla - ancla_anterior) / delta
+	_cadena.impulsar(_velocidad_ancla, delta, datos)
 
 	var objetivos := get_tree().get_nodes_in_group(Golpeable.GRUPO)
 	var h := delta / datos.subpasos
@@ -54,6 +61,8 @@ func _physics_process(delta: float) -> void:
 		_buscar_golpes(objetivos)
 
 	fuerza = datos.fuerza(rapidez())
+	if datos.voltear_con_giro:
+		_voltear(delta)
 	_dibujar()
 
 
@@ -63,19 +72,43 @@ func _orientar(h: float) -> void:
 	if brazo.length_squared() > 16.0:
 		_angulo = lerp_angle(_angulo, brazo.angle(), 1.0 - exp(-datos.giro_hoja * h))
 	_cabeza.global_position = _cadena.cabeza()
-	_cabeza.global_rotation = _angulo
+	_cabeza.rotation = _angulo - global_rotation
+
+
+func _voltear(delta: float) -> void:
+	var brazo := (_cadena.cabeza() - _ancla).normalized()
+	var giro := brazo.cross(_cadena.velocidad_cabeza() - _velocidad_ancla)
+	if absf(giro) > VELOCIDAD_VOLTEO:
+		_lado = signf(giro)
+	_cabeza.scale.y = move_toward(_cabeza.scale.y, _lado, 2.0 * delta / DURACION_VOLTEO)
+
+
+## Puntos del filo en coordenadas del mundo.
+func _puntos_filo() -> PackedVector2Array:
+	var puntos := PackedVector2Array()
+	for marca: Node2D in _filo.get_children():
+		puntos.append(marca.global_position)
+	return puntos
+
+
+func _contacto_mas_cercano(filo: PackedVector2Array, centro: Vector2) -> Vector2:
+	var mejor := filo[0]
+	for i in filo.size() - 1:
+		var punto := Geometry2D.get_closest_point_to_segment(centro, filo[i], filo[i + 1])
+		if punto.distance_squared_to(centro) < mejor.distance_squared_to(centro):
+			mejor = punto
+	return mejor
 
 
 func _buscar_golpes(objetivos: Array[Node]) -> void:
 	# Con los subpasos la hoja avanza pocos píxeles cada vez: no se salta a nadie.
-	var base := _filo_base.global_position
-	var punta := _filo_punta.global_position
+	var filo := _puntos_filo()
 	for nodo in objetivos:
 		var objetivo := nodo as Golpeable
 		if objetivo == null:
 			continue
 		var centro := objetivo.global_position
-		var contacto := Geometry2D.get_closest_point_to_segment(centro, base, punta)
+		var contacto := _contacto_mas_cercano(filo, centro)
 		var alcance := objetivo.radio + datos.grosor_filo
 		if contacto.distance_squared_to(centro) > alcance * alcance:
 			continue
@@ -126,7 +159,8 @@ func _dibujar() -> void:
 
 func _dibujar_estela() -> void:
 	# El nodo Estela es top_level: sus puntos están en coordenadas del mundo.
-	_estela.add_point(_filo_base.global_position.lerp(_filo_punta.global_position, 0.6))
+	var filo := _puntos_filo()
+	_estela.add_point(filo[-2].lerp(filo[-1], 0.6))
 	while _estela.get_point_count() > datos.puntos_estela:
 		_estela.remove_point(0)
 	_estela.modulate = Color(_cabeza.modulate, fuerza)

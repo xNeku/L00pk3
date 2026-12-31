@@ -7,3 +7,6 @@ var dano := 0
 var fuerza := 0.0
 var velocidad := Vector2.ZERO
 var posicion := Vector2.ZERO
+var critico := false
+## Lo marca quien recibe el golpe si muere con él.
+var mortal := false

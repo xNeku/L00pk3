@@ -159,6 +159,7 @@ func _on_golpeable_golpeado(golpe: Golpe) -> void:
 		_animacion.stop()
 		_animacion.play(&"herido")
 		return
+	golpe.mortal = true
 	_muerto = true
 	remove_from_group(GRUPO)
 	_golpeable.remove_from_group(Golpeable.GRUPO)

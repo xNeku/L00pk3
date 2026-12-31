@@ -5,10 +5,14 @@ extends Node2D
 ## La zona que golpea es la línea que une, en orden, los Marker2D de Cabeza/Filo.
 
 signal golpe_dado(golpe: Golpe)
+## El arma pide que el jugador corra más durante un rato.
+signal velocidad_concedida(multiplicador: float, duracion: float)
 
 ## Velocidad de giro (px/s) a partir de la que la hoja se da la vuelta.
 const VELOCIDAD_VOLTEO := 300.0
 const DURACION_VOLTEO := 0.1
+## El tirón del dash se recorta a esta velocidad para que la cadena no se descontrole.
+const VELOCIDAD_ANCLA_MAXIMA := 900.0
 
 @export var datos: ArmaDatos
 
@@ -16,6 +20,8 @@ const DURACION_VOLTEO := 0.1
 var mano := Vector2.INF
 ## Fuerza actual, de 0 a 1.
 var fuerza := 0.0
+## De 0 a 1: sube al pegar y se pierde al dejar de hacerlo.
+var carga := 0.0
 
 var _cadena := SimuladorCadena.new()
 var _ancla := Vector2.ZERO
@@ -23,6 +29,9 @@ var _velocidad_ancla := Vector2.ZERO
 var _angulo := 0.0
 var _reloj := 0.0
 var _lado := 1.0
+var _volteo := 1.0
+var _tamano := 1.0
+var _sin_pegar := 0.0
 ## Golpeable (id) -> momento en que se le puede volver a dar.
 var _esperas: Dictionary[int, float] = {}
 var _esperas_filo: Dictionary[int, float] = {}
@@ -32,6 +41,7 @@ var _esperas_filo: Dictionary[int, float] = {}
 @onready var _estela: Line2D = $Estela
 @onready var _cabeza: Node2D = $Cabeza
 @onready var _filo: Node2D = $Cabeza/Filo
+@onready var _ancho_estela := _estela.width
 
 
 func _ready() -> void:
@@ -51,7 +61,9 @@ func _physics_process(delta: float) -> void:
 	var ancla_anterior := _ancla
 	_ancla = global_position
 	_velocidad_ancla = (_ancla - ancla_anterior) / delta
-	_cadena.impulsar(_velocidad_ancla, delta, datos)
+	_actualizar_carga(delta)
+	_preparar(delta)
+	_cadena.impulsar(_velocidad_ancla.limit_length(VELOCIDAD_ANCLA_MAXIMA), delta, datos)
 
 	var objetivos := get_tree().get_nodes_in_group(Golpeable.GRUPO)
 	var h := delta / datos.subpasos
@@ -64,12 +76,33 @@ func _physics_process(delta: float) -> void:
 	fuerza = datos.fuerza(rapidez())
 	if datos.voltear_con_giro:
 		_voltear(delta)
+	_cabeza.scale = Vector2(_tamano, _tamano * _volteo)
 	_dibujar()
 
 
+## Antes de cada tick de física: aquí cada arma aplica su efecto.
+func _preparar(_delta: float) -> void:
+	pass
+
+
+## Después de cada golpe.
+func _tras_golpe(_golpe: Golpe, _objetivo: Golpeable) -> void:
+	pass
+
+
+## Hacia dónde apunta la hoja. Por defecto, sigue a la cadena.
+func _direccion_hoja() -> Vector2:
+	return _cadena.cabeza() - _cadena.puntos[maxi(0, _cadena.puntos.size() - 4)]
+
+
+func _actualizar_carga(delta: float) -> void:
+	_sin_pegar += delta
+	if _sin_pegar > datos.espera_carga:
+		carga = move_toward(carga, 0.0, datos.perdida_carga * delta)
+
+
 func _orientar(h: float) -> void:
-	var desde := _cadena.puntos[maxi(0, _cadena.puntos.size() - 4)]
-	var brazo := _cadena.cabeza() - desde
+	var brazo := _direccion_hoja()
 	if brazo.length_squared() > 16.0:
 		_angulo = lerp_angle(_angulo, brazo.angle(), 1.0 - exp(-datos.giro_hoja * h))
 	_cabeza.global_position = _cadena.cabeza()
@@ -81,7 +114,7 @@ func _voltear(delta: float) -> void:
 	var giro := brazo.cross(_cadena.velocidad_cabeza() - _velocidad_ancla)
 	if absf(giro) > VELOCIDAD_VOLTEO:
 		_lado = signf(giro)
-	_cabeza.scale.y = move_toward(_cabeza.scale.y, _lado, 2.0 * delta / DURACION_VOLTEO)
+	_volteo = move_toward(_volteo, _lado, 2.0 * delta / DURACION_VOLTEO)
 
 
 ## Puntos del filo en coordenadas del mundo.
@@ -112,7 +145,7 @@ func _buscar_golpes(objetivos: Array[Node]) -> void:
 		if objetivo == null:
 			continue
 		var centro := objetivo.global_position
-		var alcance := objetivo.radio + datos.grosor_filo
+		var alcance := objetivo.radio + datos.grosor_filo * _tamano
 		var en_filo := true
 		var contacto := _contacto_mas_cercano(filo if hay_mango else todo, centro)
 		if hay_mango and contacto.distance_to(centro) > alcance:
@@ -142,9 +175,22 @@ func _golpear(objetivo: Golpeable, contacto: Vector2, velocidad: Vector2, en_fil
 	if en_filo:
 		golpe.dano = roundi(golpe.dano * datos.multiplicador_filo)
 	golpe.posicion = contacto
+	golpe.critico = en_filo and _es_critico(objetivo)
+	if golpe.critico:
+		golpe.dano = roundi(golpe.dano * datos.multiplicador_critico)
 	_cadena.frenar_cabeza(datos.perdida_por_golpe / datos.peso)
 	objetivo.recibir(golpe)
+	carga = minf(1.0, carga + datos.carga_por_golpe)
+	_sin_pegar = 0.0
+	_tras_golpe(golpe, objetivo)
 	golpe_dado.emit(golpe)
+
+
+func _es_critico(objetivo: Golpeable) -> bool:
+	if datos.radio_critico <= 0.0:
+		return false
+	var punta := _puntos_filo()[-1]
+	return punta.distance_to(objetivo.global_position) < objetivo.radio + datos.radio_critico * _tamano
 
 
 func _olvidar(id: int) -> void:
@@ -177,4 +223,5 @@ func _dibujar_estela() -> void:
 	_estela.add_point(filo[-2].lerp(filo[-1], 0.6))
 	while _estela.get_point_count() > datos.puntos_estela:
 		_estela.remove_point(0)
+	_estela.width = _ancho_estela * _tamano
 	_estela.modulate = Color(_cabeza.modulate, fuerza)

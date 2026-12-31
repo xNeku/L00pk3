@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ArmaDatos" format=3]
+[gd_resource type="Resource" script_class="GuadanaDatos" format=3]
 
-[ext_resource type="Script" path="res://armas/arma_datos.gd" id="1"]
+[ext_resource type="Script" path="res://armas/guadana/guadana_datos.gd" id="1"]
 
 [sub_resource type="Curve" id="curva"]
 _data = [Vector2(0, 0), 0.0, 0.4, 0, 0, Vector2(1, 1), 1.8, 0.0, 0, 0]
@@ -29,3 +29,8 @@ dano_maximo = 90.0
 multiplicador_filo = 2.5
 grosor_filo = 14.0
 espera_por_objetivo = 0.4
+radio_critico = 16.0
+multiplicador_critico = 2.0
+carga_por_golpe = 0.07
+espera_carga = 1.5
+perdida_carga = 0.25

@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://efectos/destello.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="material"]
+shader = ExtResource("1")
+shader_parameter/color = Color(0.75, 0.95, 1, 1)
+shader_parameter/destello = 0.85
+
+[sub_resource type="Animation" id="desvanecer"]
+resource_name = "desvanecer"
+length = 0.28
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.28),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.75), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "method"
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.28),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="animaciones"]
+_data = {
+&"desvanecer": SubResource("desvanecer")
+}
+
+[node name="Fantasma" type="Sprite2D"]
+z_index = -1
+material = SubResource("material")
+centered = false
+
+[node name="Animacion" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("animaciones")
+}
+autoplay = "desvanecer"

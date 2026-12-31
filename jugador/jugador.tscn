@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://jugador/camara.gd" id="5"]
 [ext_resource type="PackedScene" path="res://armas/guadana/guadana.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://armas/kunai/kunai.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://jugador/fantasma.tscn" id="8"]
 
 [sub_resource type="CircleShape2D" id="colision"]
 radius = 22.0
@@ -16,6 +17,7 @@ motion_mode = 1
 script = ExtResource("1")
 datos = ExtResource("2")
 armas = Array[PackedScene]([ExtResource("4"), ExtResource("6"), ExtResource("7")])
+fantasma = ExtResource("8")
 
 [node name="Sombra" type="Polygon2D" parent="."]
 color = Color(0, 0, 0, 0.25)
@@ -57,3 +59,4 @@ position_smoothing_speed = 7.0
 script = ExtResource("5")
 
 [connection signal="golpe_dado" from="Arma" to="." method="_on_arma_golpe_dado"]
+[connection signal="velocidad_concedida" from="Arma" to="." method="_on_arma_velocidad_concedida"]

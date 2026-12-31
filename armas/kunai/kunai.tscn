@@ -3,8 +3,10 @@
 [ext_resource type="PackedScene" path="res://armas/arma_encadenada.tscn" id="1"]
 [ext_resource type="Resource" path="res://armas/kunai/kunai.tres" id="2"]
 [ext_resource type="Texture2D" path="res://armas/kunai/kunai.png" id="3"]
+[ext_resource type="Script" path="res://armas/kunai/kunai.gd" id="4"]
 
 [node name="Kunai" instance=ExtResource("1")]
+script = ExtResource("4")
 datos = ExtResource("2")
 
 [node name="Dibujo" parent="Cabeza" index="0"]

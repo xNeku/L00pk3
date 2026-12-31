@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ArmaDatos" format=3]
+[gd_resource type="Resource" script_class="KunaiDatos" format=3]
 
-[ext_resource type="Script" path="res://armas/arma_datos.gd" id="1"]
+[ext_resource type="Script" path="res://armas/kunai/kunai_datos.gd" id="1"]
 
 [sub_resource type="Curve" id="curva"]
 _data = [Vector2(0, 0), 0.0, 0.4, 0, 0, Vector2(1, 1), 1.8, 0.0, 0, 0]
@@ -27,3 +27,4 @@ dano_minimo = 3.0
 dano_maximo = 45.0
 grosor_filo = 10.0
 espera_por_objetivo = 0.12
+dash_extra = 1

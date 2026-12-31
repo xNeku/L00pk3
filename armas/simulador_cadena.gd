@@ -9,6 +9,14 @@ const VELOCIDAD_MINIMA_GIRO := 40.0
 var puntos := PackedVector2Array()
 var velocidades := PackedVector2Array()
 
+# Efectos temporales de cada arma sobre la física.
+var multiplicador_giro := 1.0
+var multiplicador_rozamiento := 1.0
+## El arma sigue girando sola al menos a este ritmo (rad/s), aunque el jugador no gire.
+var giro_sostenido := 0.0
+## Cadena que se suelta de más, por ejemplo al lanzar el arma.
+var largo_extra := 0.0
+
 var _previos := PackedVector2Array()
 var _velocidad_ancla := Vector2.ZERO
 ## Ritmo (rad/s, suavizado) al que el jugador está curvando su recorrido.
@@ -33,6 +41,14 @@ func cabeza() -> Vector2:
 
 func velocidad_cabeza() -> Vector2:
 	return velocidades[-1]
+
+
+func acelerar_cabeza(cantidad: float) -> void:
+	velocidades[-1] += velocidades[-1].normalized() * cantidad
+
+
+func fijar_velocidad_cabeza(velocidad: Vector2) -> void:
+	velocidades[-1] = velocidad
 
 
 func frenar_cabeza(parte: float) -> void:
@@ -69,19 +85,23 @@ func _aplicar_latigazo(cambio: Vector2, brazo: Vector2, datos: ArmaDatos) -> voi
 ## Correr en curva hace girar el arma en el mismo sentido y la empuja hacia fuera.
 func _aplicar_giro(brazo: Vector2, delta: float, datos: ArmaDatos) -> void:
 	var fuera := brazo.normalized()
-	var tangente := fuera.orthogonal() * -signf(_giro)
-	var actual := (velocidades[-1] - _velocidad_ancla).dot(tangente)
-	var deseada := absf(_giro) * datos.largo * datos.ganancia_giro
+	var relativa := velocidades[-1] - _velocidad_ancla
+	var giro := _giro
+	if absf(giro) < giro_sostenido:
+		giro = giro_sostenido * (1.0 if fuera.cross(relativa) >= 0.0 else -1.0)
+	var tangente := fuera.orthogonal() * -signf(giro)
+	var actual := relativa.dot(tangente)
+	var deseada := absf(giro) * datos.largo * datos.ganancia_giro * multiplicador_giro
 	if actual < deseada:
 		velocidades[-1] += tangente * (deseada - actual) * (1.0 - exp(-datos.agarre_giro * delta))
-	velocidades[-1] += fuera * _giro * _giro * datos.largo * delta
+	velocidades[-1] += fuera * giro * giro * datos.largo * delta
 
 
 func paso(ancla: Vector2, h: float, datos: ArmaDatos) -> void:
 	var ultimo := puntos.size() - 1
-	var tramo := datos.largo / ultimo
+	var tramo := (datos.largo + largo_extra) / ultimo
 	var freno_eslabon := exp(-datos.rozamiento_eslabones * h)
-	var freno_arma := exp(-datos.rozamiento / datos.peso * h)
+	var freno_arma := exp(-datos.rozamiento * multiplicador_rozamiento / datos.peso * h)
 
 	_previos[0] = puntos[0]
 	puntos[0] = ancla

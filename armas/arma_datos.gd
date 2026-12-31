@@ -50,6 +50,23 @@ extends Resource
 ## Parte de la velocidad que se pierde en cada golpe, repartida entre el peso.
 @export_range(0.0, 1.0) var perdida_por_golpe := 0.06
 
+@export_group("Crítico")
+## Distancia a la punta en la que el golpe es crítico. 0 = el arma no hace críticos.
+@export var radio_critico := 0.0
+@export var multiplicador_critico := 2.0
+
+@export_group("Carga")
+## Cuánto se carga el arma con cada golpe, de 0 a 1. Cada arma usa la carga a su manera.
+@export_range(0.0, 1.0) var carga_por_golpe := 0.0
+## Segundos sin pegar hasta que empieza a perderla.
+@export var espera_carga := 1.5
+## Carga que pierde por segundo.
+@export var perdida_carga := 0.25
+
+@export_group("Jugador")
+## Dashes de más que da llevar esta arma.
+@export var dash_extra := 0
+
 @export_group("Aspecto")
 ## Color de la hoja según la fuerza (0 a 1).
 @export var color_por_fuerza: Gradient

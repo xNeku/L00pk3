@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://jugador/jugador.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://enemigos/muneco/muneco.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://efectos/efectos_golpe.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://interfaz/panel_velocidad.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://mundo/suelo.svg" id="5"]
+
+[sub_resource type="WorldBoundaryShape2D" id="Izquierda"]
+normal = Vector2(1, 0)
+distance = -1600.0
+
+[sub_resource type="WorldBoundaryShape2D" id="Derecha"]
+normal = Vector2(-1, 0)
+distance = -1600.0
+
+[sub_resource type="WorldBoundaryShape2D" id="Arriba"]
+normal = Vector2(0, 1)
+distance = -1000.0
+
+[sub_resource type="WorldBoundaryShape2D" id="Abajo"]
+normal = Vector2(0, -1)
+distance = -1000.0
+
+[node name="MapaPruebas" type="Node2D"]
+
+[node name="Suelo" type="TextureRect" parent="."]
+z_index = -10
+offset_left = -1600.0
+offset_top = -1000.0
+offset_right = 1600.0
+offset_bottom = 1000.0
+mouse_filter = 2
+texture = ExtResource("5")
+stretch_mode = 1
+
+[node name="Limites" type="StaticBody2D" parent="."]
+
+[node name="Izquierda" type="CollisionShape2D" parent="Limites"]
+shape = SubResource("Izquierda")
+
+[node name="Derecha" type="CollisionShape2D" parent="Limites"]
+shape = SubResource("Derecha")
+
+[node name="Arriba" type="CollisionShape2D" parent="Limites"]
+shape = SubResource("Arriba")
+
+[node name="Abajo" type="CollisionShape2D" parent="Limites"]
+shape = SubResource("Abajo")
+
+[node name="Entidades" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Jugador" parent="Entidades" instance=ExtResource("1")]
+
+[node name="Munecos" type="Node2D" parent="Entidades"]
+y_sort_enabled = true
+
+[node name="Muneco01" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(-520, -60)
+
+[node name="Muneco02" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(-420, 240)
+
+[node name="Muneco03" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(420, -40)
+
+[node name="Muneco04" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(560, 120)
+
+[node name="Muneco05" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(430, 280)
+
+[node name="Muneco06" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(0, -420)
+
+[node name="Muneco07" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(120, -440)
+
+[node name="Muneco08" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(-120, -440)
+
+[node name="Muneco09" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(0, 520)
+
+[node name="Muneco10" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(-900, -300)
+
+[node name="Muneco11" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(-1000, -180)
+
+[node name="Muneco12" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(-880, -120)
+
+[node name="Muneco13" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(-1010, -330)
+
+[node name="Muneco14" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(950, -420)
+
+[node name="Muneco15" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(1080, -420)
+
+[node name="Muneco16" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(1210, -420)
+
+[node name="Muneco17" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(900, 520)
+
+[node name="Muneco18" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(1010, 600)
+
+[node name="Muneco19" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(1120, 520)
+
+[node name="Muneco20" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(1010, 450)
+
+[node name="Muneco21" parent="Entidades/Munecos" instance=ExtResource("2")]
+position = Vector2(-900, 560)
+
+[node name="EfectosGolpe" parent="." node_paths=PackedStringArray("camara") instance=ExtResource("3")]
+camara = NodePath("../Entidades/Jugador/Camara")
+
+[node name="PanelVelocidad" parent="." node_paths=PackedStringArray("jugador") instance=ExtResource("4")]
+jugador = NodePath("../Entidades/Jugador")
+
+[connection signal="golpe_dado" from="Entidades/Jugador" to="EfectosGolpe" method="al_golpear"]
+[connection signal="golpe_dado" from="Entidades/Jugador" to="PanelVelocidad" method="al_golpear"]

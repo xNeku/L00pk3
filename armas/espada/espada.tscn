@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://armas/arma_encadenada.tscn" id="1"]
+[ext_resource type="Resource" path="res://armas/espada/espada.tres" id="2"]
+
+[node name="Espada" instance=ExtResource("1")]
+datos = ExtResource("2")
+
+[node name="Mango" type="Polygon2D" parent="Cabeza" index="0"]
+color = Color(0.11, 0.1, 0.125, 1)
+polygon = PackedVector2Array(-6, -8, 26, -8, 26, 8, -6, 8)
+
+[node name="Guarda" type="Polygon2D" parent="Cabeza" index="1"]
+color = Color(0.11, 0.1, 0.125, 1)
+polygon = PackedVector2Array(20, -26, 34, -26, 34, 26, 20, 26)
+
+[node name="Contorno" type="Polygon2D" parent="Cabeza" index="2"]
+color = Color(0.11, 0.1, 0.125, 1)
+polygon = PackedVector2Array(30, -16, 104, -16, 134, 0, 104, 16, 30, 16)
+
+[node name="Hoja" type="Polygon2D" parent="Cabeza" index="3"]
+color = Color(0.93, 0.94, 0.97, 1)
+polygon = PackedVector2Array(36, -11, 102, -11, 124, 0, 102, 11, 36, 11)
+
+[node name="Brillo" type="Polygon2D" parent="Cabeza" index="4"]
+color = Color(0.72, 0.75, 0.83, 1)
+polygon = PackedVector2Array(36, 1, 121, 1, 102, 11, 36, 11)
+
+[node name="FiloBase" parent="Cabeza" index="5"]
+position = Vector2(28, 0)
+
+[node name="FiloPunta" parent="Cabeza" index="6"]
+position = Vector2(122, 0)

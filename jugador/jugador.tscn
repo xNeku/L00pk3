@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jugador/jugador.gd" id="1"]
+[ext_resource type="Resource" path="res://jugador/jugador_datos.tres" id="2"]
+[ext_resource type="SpriteFrames" path="res://jugador/sprites/chico.tres" id="3"]
+[ext_resource type="PackedScene" path="res://armas/espada/espada.tscn" id="4"]
+[ext_resource type="Script" path="res://jugador/camara.gd" id="5"]
+
+[sub_resource type="CircleShape2D" id="colision"]
+radius = 22.0
+
+[node name="Jugador" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1")
+datos = ExtResource("2")
+
+[node name="Sombra" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.25)
+polygon = PackedVector2Array(48, 0, 41, 7, 24, 12, 0, 14, -24, 12, -41, 7, -48, 0, -41, -7, -24, -12, 0, -14, 24, -12, 41, -7)
+
+[node name="Colision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("colision")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+scale = Vector2(0.4, 0.4)
+sprite_frames = ExtResource("3")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+offset = Vector2(-160, -302)
+
+[node name="Manos" type="Node2D" parent="Visual"]
+
+[node name="idle" type="Marker2D" parent="Visual/Manos"]
+position = Vector2(-20, -34)
+
+[node name="andar" type="Marker2D" parent="Visual/Manos"]
+position = Vector2(-20, -34)
+
+[node name="correr" type="Marker2D" parent="Visual/Manos"]
+position = Vector2(-24, -64)
+
+[node name="Arma" parent="." instance=ExtResource("4")]
+position = Vector2(0, -34)
+
+[node name="Camara" type="Camera2D" parent="."]
+position = Vector2(0, -40)
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+script = ExtResource("5")
+
+[connection signal="golpe_dado" from="Arma" to="." method="_on_arma_golpe_dado"]

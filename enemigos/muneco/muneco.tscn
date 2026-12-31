@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemigos/muneco/muneco.gd" id="1"]
+[ext_resource type="PackedScene" path="res://combate/golpeable.tscn" id="2"]
+
+[node name="Muneco" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Sombra" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.25)
+polygon = PackedVector2Array(38, 0, 33, 6, 19, 10, 0, 12, -19, 10, -33, 6, -38, 0, -33, -6, -19, -10, 0, -12, 19, -10, 33, -6)
+
+[node name="Cuerpo" type="Node2D" parent="."]
+
+[node name="Poste" type="Polygon2D" parent="Cuerpo"]
+color = Color(0.11, 0.1, 0.125, 1)
+polygon = PackedVector2Array(-7, -30, 7, -30, 7, 2, -7, 2)
+
+[node name="Brazos" type="Polygon2D" parent="Cuerpo"]
+color = Color(0.11, 0.1, 0.125, 1)
+polygon = PackedVector2Array(-46, -68, 46, -68, 46, -54, -46, -54)
+
+[node name="TorsoContorno" type="Polygon2D" parent="Cuerpo"]
+color = Color(0.11, 0.1, 0.125, 1)
+polygon = PackedVector2Array(-25, -80, 25, -80, 30, -22, -30, -22)
+
+[node name="Torso" type="Polygon2D" parent="Cuerpo"]
+color = Color(0.82, 0.62, 0.36, 1)
+polygon = PackedVector2Array(-20, -75, 20, -75, 24, -27, -24, -27)
+
+[node name="CabezaContorno" type="Polygon2D" parent="Cuerpo"]
+color = Color(0.11, 0.1, 0.125, 1)
+polygon = PackedVector2Array(-14, -124, 14, -124, 26, -110, 26, -88, 14, -76, -14, -76, -26, -88, -26, -110)
+
+[node name="Cabeza" type="Polygon2D" parent="Cuerpo"]
+color = Color(0.9, 0.74, 0.48, 1)
+polygon = PackedVector2Array(-12, -119, 12, -119, 21, -108, 21, -90, 12, -81, -12, -81, -21, -90, -21, -108)
+
+[node name="Diana" type="Polygon2D" parent="Cuerpo"]
+position = Vector2(0, -51)
+color = Color(0.82, 0.22, 0.22, 1)
+polygon = PackedVector2Array(0, -13, 9, -9, 13, 0, 9, 9, 0, 13, -9, 9, -13, 0, -9, -9)
+
+[node name="Golpeable" parent="." instance=ExtResource("2")]
+position = Vector2(0, -42)
+radio = 34.0
+
+[connection signal="golpeado" from="Golpeable" to="." method="_on_golpeable_golpeado"]

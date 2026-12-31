@@ -1,0 +1,23 @@
+extends CanvasLayer
+## Panel de pruebas: velocidad del arma y golpes, para ajustar las sensaciones.
+
+@export var jugador: Jugador
+
+var _mejor := 0
+
+@onready var _barra: ProgressBar = %Barra
+@onready var _velocidad: Label = %Velocidad
+@onready var _golpes: Label = %Golpes
+
+
+func _process(_delta: float) -> void:
+	var arma := jugador.arma
+	_barra.value = arma.fuerza
+	if arma.datos.color_por_fuerza:
+		_barra.modulate = arma.datos.color_por_fuerza.sample(arma.fuerza)
+	_velocidad.text = "Velocidad de la espada: %d px/s" % arma.rapidez()
+
+
+func al_golpear(golpe: Golpe) -> void:
+	_mejor = maxi(_mejor, golpe.dano)
+	_golpes.text = "Último golpe: %d   Mejor: %d" % [golpe.dano, _mejor]

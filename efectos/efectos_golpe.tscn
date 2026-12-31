@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://efectos/efectos_golpe.gd" id="1"]
+[ext_resource type="PackedScene" path="res://efectos/numero_dano.tscn" id="2"]
+
+[node name="EfectosGolpe" type="Node2D"]
+script = ExtResource("1")
+numero_dano = ExtResource("2")

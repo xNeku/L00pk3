@@ -5,12 +5,14 @@ extends CanvasLayer
 
 var _mejor := 0
 
+@onready var _vida: Label = %Vida
 @onready var _barra: ProgressBar = %Barra
 @onready var _velocidad: Label = %Velocidad
 @onready var _golpes: Label = %Golpes
 
 
 func _process(_delta: float) -> void:
+	_vida.text = "Vida: %d" % jugador.vida
 	var arma := jugador.arma
 	_barra.value = arma.fuerza
 	if arma.datos.color_por_fuerza:

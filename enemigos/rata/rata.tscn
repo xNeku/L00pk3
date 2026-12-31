@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://enemigos/enemigo.tscn" id="1"]
+[ext_resource type="Script" path="res://enemigos/rata/rata.gd" id="2"]
+[ext_resource type="Resource" path="res://enemigos/rata/rata.tres" id="3"]
+[ext_resource type="SpriteFrames" path="res://enemigos/rata/rata_animaciones.tres" id="4"]
+
+[node name="Rata" instance=ExtResource("1")]
+script = ExtResource("2")
+datos = ExtResource("3")
+
+[node name="Sombra" parent="." index="0"]
+scale = Vector2(1, 0.8)
+
+[node name="Sprite" parent="Visual/Cuerpo" index="0"]
+sprite_frames = ExtResource("4")
+animation = &"mover"
+offset = Vector2(-150, -165)
+
+[node name="Golpeable" parent="." index="2"]
+position = Vector2(0, -20)
+radio = 22.0

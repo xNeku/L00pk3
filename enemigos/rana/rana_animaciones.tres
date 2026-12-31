@@ -1,0 +1,58 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://enemigos/rana/rana.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="atacar_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 260, 300, 260)
+
+[sub_resource type="AtlasTexture" id="atacar_1"]
+atlas = ExtResource("1")
+region = Rect2(300, 260, 300, 260)
+
+[sub_resource type="AtlasTexture" id="mover_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 300, 260)
+
+[sub_resource type="AtlasTexture" id="mover_1"]
+atlas = ExtResource("1")
+region = Rect2(300, 0, 300, 260)
+
+[sub_resource type="AtlasTexture" id="mover_2"]
+atlas = ExtResource("1")
+region = Rect2(600, 0, 300, 260)
+
+[sub_resource type="AtlasTexture" id="mover_3"]
+atlas = ExtResource("1")
+region = Rect2(900, 0, 300, 260)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 4.0,
+"texture": SubResource("atacar_0")
+}, {
+"duration": 1.5,
+"texture": SubResource("atacar_1")
+}],
+"loop": false,
+"name": &"atacar",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.2,
+"texture": SubResource("mover_0")
+}, {
+"duration": 1.2,
+"texture": SubResource("mover_1")
+}, {
+"duration": 1.2,
+"texture": SubResource("mover_2")
+}, {
+"duration": 1.2,
+"texture": SubResource("mover_3")
+}],
+"loop": true,
+"name": &"mover",
+"speed": 10.0
+}]

@@ -5,6 +5,11 @@
 [ext_resource type="PackedScene" path="res://efectos/efectos_golpe.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://interfaz/panel_velocidad.tscn" id="4"]
 [ext_resource type="Texture2D" path="res://mundo/suelo.svg" id="5"]
+[ext_resource type="Script" path="res://mundo/mapa_pruebas.gd" id="6"]
+[ext_resource type="Script" path="res://mundo/generador_enemigos.gd" id="7"]
+[ext_resource type="PackedScene" path="res://enemigos/rata/rata.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://enemigos/rana/rana.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://enemigos/gato/gato.tscn" id="10"]
 
 [sub_resource type="WorldBoundaryShape2D" id="Izquierda"]
 normal = Vector2(1, 0)
@@ -23,6 +28,7 @@ normal = Vector2(0, -1)
 distance = -1000.0
 
 [node name="MapaPruebas" type="Node2D"]
+script = ExtResource("6")
 
 [node name="Suelo" type="TextureRect" parent="."]
 z_index = -10
@@ -119,6 +125,12 @@ position = Vector2(1010, 450)
 [node name="Muneco21" parent="Entidades/Munecos" instance=ExtResource("2")]
 position = Vector2(-900, 560)
 
+[node name="GeneradorEnemigos" type="Node" parent="." node_paths=PackedStringArray("destino", "jugador")]
+script = ExtResource("7")
+enemigos = Array[PackedScene]([ExtResource("8"), ExtResource("8"), ExtResource("9"), ExtResource("10")])
+destino = NodePath("../Entidades")
+jugador = NodePath("../Entidades/Jugador")
+
 [node name="EfectosGolpe" parent="." node_paths=PackedStringArray("camara") instance=ExtResource("3")]
 camara = NodePath("../Entidades/Jugador/Camara")
 
@@ -127,3 +139,4 @@ jugador = NodePath("../Entidades/Jugador")
 
 [connection signal="golpe_dado" from="Entidades/Jugador" to="EfectosGolpe" method="al_golpear"]
 [connection signal="golpe_dado" from="Entidades/Jugador" to="PanelVelocidad" method="al_golpear"]
+[connection signal="murio" from="Entidades/Jugador" to="." method="_on_jugador_murio"]

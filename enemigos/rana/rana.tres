@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemigoDatos" format=3]
+
+[ext_resource type="Script" path="res://enemigos/enemigo_datos.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nombre = "Rana"
+vida = 60
+velocidad = 150.0
+radio_cuerpo = 36.0
+dano = 10
+distancia_ataque = 430.0
+descanso = 2.0
+empuje = 0.25

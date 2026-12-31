@@ -3,29 +3,61 @@ extends CharacterBody2D
 ## Mueve al personaje y elige su animación. El arma se mueve sola a partir de esto.
 
 signal golpe_dado(golpe: Golpe)
+signal murio
 
+const GRUPO := &"jugador"
 const VELOCIDAD_PARADO := 15.0
 
 @export var datos: JugadorDatos
 ## Armas entre las que se puede cambiar. La primera es la que ya está en la escena.
 @export var armas: Array[PackedScene]
 
+var vida := 0
+
 var _indice_arma := 0
+var _invulnerable := 0.0
+var _tween_herido: Tween
 
 @onready var _visual: Node2D = $Visual
 @onready var _sprite: AnimatedSprite2D = $Visual/Sprite
 ## Un Marker2D por animación, con el mismo nombre que ella.
 @onready var _manos: Node2D = $Visual/Manos
+@onready var _camara: Camara = $Camara
 @onready var arma: ArmaEncadenada = $Arma
 
 
+func _ready() -> void:
+	vida = datos.vida_maxima
+
+
 func _physics_process(delta: float) -> void:
+	_invulnerable = maxf(0.0, _invulnerable - delta)
 	var direccion := Input.get_vector(
 			&"mover_izquierda", &"mover_derecha", &"mover_arriba", &"mover_abajo")
 	var cambio := datos.frenado if direccion.is_zero_approx() else datos.aceleracion
 	velocity = velocity.move_toward(direccion * datos.velocidad_maxima, cambio * delta)
 	move_and_slide()
 	_animar(direccion)
+
+
+## Centro del cuerpo, a la altura del enganche de la cadena.
+func centro() -> Vector2:
+	return arma.global_position
+
+
+func recibir_dano(dano: int) -> void:
+	if vida <= 0 or _invulnerable > 0.0:
+		return
+	vida = maxi(0, vida - dano)
+	_invulnerable = datos.invulnerable
+	_camara.sacudir(0.7)
+	if _tween_herido:
+		_tween_herido.kill()
+	_visual.modulate = Color(1.0, 0.25, 0.25)
+	_tween_herido = create_tween()
+	_tween_herido.tween_property(_visual, ^"modulate", Color.WHITE, datos.invulnerable)
+	if vida == 0:
+		murio.emit()
 
 
 func _unhandled_input(evento: InputEvent) -> void:

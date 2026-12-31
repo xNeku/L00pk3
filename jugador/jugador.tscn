@@ -11,7 +11,7 @@
 [sub_resource type="CircleShape2D" id="colision"]
 radius = 22.0
 
-[node name="Jugador" type="CharacterBody2D"]
+[node name="Jugador" type="CharacterBody2D" groups=["jugador"]]
 motion_mode = 1
 script = ExtResource("1")
 datos = ExtResource("2")

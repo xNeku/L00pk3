@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemigoDatos" format=3]
+
+[ext_resource type="Script" path="res://enemigos/enemigo_datos.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nombre = "Rata"
+vida = 30
+velocidad = 300.0
+radio_cuerpo = 26.0
+dano = 8
+distancia_ataque = 135.0
+descanso = 1.1
+distancia_retirada = 280.0
+empuje = 0.35

@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemigos/enemigo.gd" id="1"]
+[ext_resource type="PackedScene" path="res://combate/golpeable.tscn" id="2"]
+[ext_resource type="Shader" path="res://efectos/destello.gdshader" id="3"]
+
+[sub_resource type="ShaderMaterial" id="destello"]
+resource_local_to_scene = true
+shader = ExtResource("3")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/destello = 0.0
+
+[sub_resource type="Animation" id="herido"]
+resource_name = "herido"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/path = NodePath("Visual/Cuerpo/Sprite:material:shader_parameter/destello")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="morir"]
+resource_name = "morir"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/path = NodePath("Visual/Cuerpo/Sprite:material:shader_parameter/destello")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Visual/Cuerpo:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.75, 1.3), Vector2(1.5, 0.05)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.12, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "method"
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.25),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="animaciones"]
+_data = {
+&"herido": SubResource("herido"),
+&"morir": SubResource("morir")
+}
+
+[node name="Enemigo" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Sombra" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.25)
+polygon = PackedVector2Array(40, 0, 35, 6, 20, 10, 0, 12, -20, 10, -35, 6, -40, 0, -35, -6, -20, -10, 0, -12, 20, -10, 35, -6)
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Cuerpo" type="Node2D" parent="Visual"]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual/Cuerpo"]
+material = SubResource("destello")
+scale = Vector2(0.4, 0.4)
+centered = false
+
+[node name="Golpeable" parent="." instance=ExtResource("2")]
+
+[node name="Animacion" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("animaciones")
+}
+
+[connection signal="animation_finished" from="Visual/Cuerpo/Sprite" to="." method="_on_sprite_animation_finished"]
+[connection signal="frame_changed" from="Visual/Cuerpo/Sprite" to="." method="_on_sprite_frame_changed"]
+[connection signal="golpeado" from="Golpeable" to="." method="_on_golpeable_golpeado"]

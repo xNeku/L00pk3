@@ -25,6 +25,7 @@ var _reloj := 0.0
 var _lado := 1.0
 ## Golpeable (id) -> momento en que se le puede volver a dar.
 var _esperas: Dictionary[int, float] = {}
+var _esperas_filo: Dictionary[int, float] = {}
 
 @onready var _contorno: Line2D = $Contorno
 @onready var _eslabones: Line2D = $Eslabones
@@ -91,10 +92,10 @@ func _puntos_filo() -> PackedVector2Array:
 	return puntos
 
 
-func _contacto_mas_cercano(filo: PackedVector2Array, centro: Vector2) -> Vector2:
-	var mejor := filo[0]
-	for i in filo.size() - 1:
-		var punto := Geometry2D.get_closest_point_to_segment(centro, filo[i], filo[i + 1])
+func _contacto_mas_cercano(puntos: PackedVector2Array, centro: Vector2) -> Vector2:
+	var mejor := puntos[0]
+	for i in puntos.size() - 1:
+		var punto := Geometry2D.get_closest_point_to_segment(centro, puntos[i], puntos[i + 1])
 		if punto.distance_squared_to(centro) < mejor.distance_squared_to(centro):
 			mejor = punto
 	return mejor
@@ -102,32 +103,44 @@ func _contacto_mas_cercano(filo: PackedVector2Array, centro: Vector2) -> Vector2
 
 func _buscar_golpes(objetivos: Array[Node]) -> void:
 	# Con los subpasos la hoja avanza pocos píxeles cada vez: no se salta a nadie.
-	var filo := _puntos_filo()
+	var todo := _puntos_filo()
+	# El primer tramo (Enganche -> Base) es el mango; el resto, el filo.
+	var filo := todo.slice(1)
+	var hay_mango := datos.multiplicador_filo != 1.0
 	for nodo in objetivos:
 		var objetivo := nodo as Golpeable
 		if objetivo == null:
 			continue
 		var centro := objetivo.global_position
-		var contacto := _contacto_mas_cercano(filo, centro)
 		var alcance := objetivo.radio + datos.grosor_filo
-		if contacto.distance_squared_to(centro) > alcance * alcance:
+		var en_filo := true
+		var contacto := _contacto_mas_cercano(filo if hay_mango else todo, centro)
+		if hay_mango and contacto.distance_to(centro) > alcance:
+			en_filo = false
+			contacto = _contacto_mas_cercano(todo, centro)
+		if contacto.distance_to(centro) > alcance:
 			continue
-		if _esperas.get(objetivo.get_instance_id(), 0.0) > _reloj:
+		# Un toque con el mango no impide que el filo pegue justo después.
+		var esperas := _esperas_filo if en_filo else _esperas
+		if esperas.get(objetivo.get_instance_id(), 0.0) > _reloj:
 			continue
-		var velocidad := _cadena.velocidad_cabeza() - objetivo.velocidad
-		_golpear(objetivo, contacto, velocidad)
+		_golpear(objetivo, contacto, _cadena.velocidad_cabeza() - objetivo.velocidad, en_filo)
 
 
-func _golpear(objetivo: Golpeable, contacto: Vector2, velocidad: Vector2) -> void:
+func _golpear(objetivo: Golpeable, contacto: Vector2, velocidad: Vector2, en_filo: bool) -> void:
 	var id := objetivo.get_instance_id()
 	if not _esperas.has(id):
 		objetivo.tree_exited.connect(_olvidar.bind(id), CONNECT_ONE_SHOT)
 	_esperas[id] = _reloj + datos.espera_por_objetivo
+	if en_filo:
+		_esperas_filo[id] = _esperas[id]
 
 	var golpe := Golpe.new()
 	golpe.velocidad = velocidad
 	golpe.fuerza = datos.fuerza(velocidad.length())
 	golpe.dano = datos.dano(golpe.fuerza)
+	if en_filo:
+		golpe.dano = roundi(golpe.dano * datos.multiplicador_filo)
 	golpe.posicion = contacto
 	_cadena.frenar_cabeza(datos.perdida_por_golpe / datos.peso)
 	objetivo.recibir(golpe)
@@ -136,6 +149,7 @@ func _golpear(objetivo: Golpeable, contacto: Vector2, velocidad: Vector2) -> voi
 
 func _olvidar(id: int) -> void:
 	_esperas.erase(id)
+	_esperas_filo.erase(id)
 
 
 func _dibujar() -> void:

@@ -40,6 +40,8 @@ extends Resource
 @export var velocidad_maxima := 1900.0
 @export var dano_minimo := 5.0
 @export var dano_maximo := 100.0
+## El filo multiplica el daño por esto; el mango hace el daño normal. 1 = pega igual en todas partes.
+@export var multiplicador_filo := 1.0
 ## Reparto del daño entre la velocidad mínima (0) y la máxima (1).
 @export var curva_dano: Curve
 @export var grosor_filo := 12.0

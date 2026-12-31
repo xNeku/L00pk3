@@ -10,3 +10,10 @@ extends Resource
 ## Velocidad (px/s) a la que cada animación se ve a ritmo normal.
 @export var ritmo_andar := 200.0
 @export var ritmo_correr := 480.0
+
+@export_group("Vida")
+@export var vida_maxima := 100
+## Segundos sin poder recibir otro golpe.
+@export var invulnerable := 0.6
+## Tamaño del cuerpo para los proyectiles.
+@export var radio_cuerpo := 24.0

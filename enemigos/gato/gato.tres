@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemigoDatos" format=3]
+
+[ext_resource type="Script" path="res://enemigos/enemigo_datos.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nombre = "Gato"
+vida = 160
+velocidad = 125.0
+radio_cuerpo = 38.0
+dano = 20
+distancia_ataque = 85.0
+altura_ataque = 32.0
+desvio_lateral = 60.0
+descanso = 1.3
+empuje = 0.12
+bamboleo = 4.0

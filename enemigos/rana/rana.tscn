@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://enemigos/enemigo.tscn" id="1"]
+[ext_resource type="Script" path="res://enemigos/rana/rana.gd" id="2"]
+[ext_resource type="Resource" path="res://enemigos/rana/rana.tres" id="3"]
+[ext_resource type="SpriteFrames" path="res://enemigos/rana/rana_animaciones.tres" id="4"]
+[ext_resource type="PackedScene" path="res://enemigos/rana/bola.tscn" id="5"]
+
+[node name="Rana" instance=ExtResource("1")]
+script = ExtResource("2")
+bola = ExtResource("5")
+datos = ExtResource("3")
+
+[node name="Sombra" parent="." index="0"]
+scale = Vector2(0.95, 1)
+
+[node name="Sprite" parent="Visual/Cuerpo" index="0"]
+sprite_frames = ExtResource("4")
+animation = &"mover"
+offset = Vector2(-150, -240)
+
+[node name="Boca" type="Marker2D" parent="Visual" index="1"]
+position = Vector2(55.2, -40.8)
+
+[node name="Golpeable" parent="." index="2"]
+position = Vector2(0, -32)
+radio = 30.0

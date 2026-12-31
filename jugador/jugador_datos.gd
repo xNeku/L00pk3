@@ -5,14 +5,12 @@ extends Resource
 @export var velocidad_maxima := 480.0
 @export var aceleracion := 4200.0
 @export var frenado := 3600.0
-## Por encima de esta velocidad (px/s) corre; por debajo, anda.
-@export var umbral_correr := 330.0
+## El número: hasta esta velocidad (px/s) se le ve andando; si la supera, corre.
+@export var umbral_correr := 500.0
 ## Margen para que no salte de una animación a otra justo en el umbral.
-@export var margen_umbral := 30.0
-## Velocidad al mantener pulsado andar.
-@export var velocidad_andar := 210.0
+@export var margen_umbral := 10.0
 ## Velocidad (px/s) a la que cada animación se ve a ritmo normal.
-@export var ritmo_andar := 200.0
+@export var ritmo_andar := 320.0
 @export var ritmo_correr := 480.0
 
 @export_group("Dash")

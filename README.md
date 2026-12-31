@@ -1,6 +1,6 @@
 # Proyecto Cadena
 
-Godot 4.7.2. Abre `project.godot` y pulsa F5. Se mueve con WASD, flechas o el stick izquierdo; no hay botón de ataque. Espacio o A hacen dash, Shift anda y Q/E o LB/RB cambian de arma.
+Godot 4.7.2. Abre `project.godot` y pulsa F5. Se mueve con WASD, flechas o el stick izquierdo; no hay botón de ataque. Espacio o A hacen dash y Q/E o LB/RB cambian de arma.
 
 ## Dónde se toca cada cosa
 

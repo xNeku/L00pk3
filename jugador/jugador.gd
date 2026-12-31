@@ -57,10 +57,8 @@ func _physics_process(delta: float) -> void:
 	_animar(direccion)
 
 
-## Velocidad máxima ahora mismo, con boosts y modo andar.
+## Velocidad máxima ahora mismo, con boosts.
 func velocidad_tope() -> float:
-	if Input.is_action_pressed(&"andar"):
-		return datos.velocidad_andar
 	return datos.velocidad_maxima * (_boost if _tiempo_boost > 0.0 else 1.0)
 
 

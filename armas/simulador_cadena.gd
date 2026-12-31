@@ -14,8 +14,6 @@ var multiplicador_giro := 1.0
 var multiplicador_rozamiento := 1.0
 ## El arma sigue girando sola al menos a este ritmo (rad/s), aunque el jugador no gire.
 var giro_sostenido := 0.0
-## Cadena que se suelta de más, por ejemplo al lanzar el arma.
-var largo_extra := 0.0
 
 var _previos := PackedVector2Array()
 var _velocidad_ancla := Vector2.ZERO
@@ -45,10 +43,6 @@ func velocidad_cabeza() -> Vector2:
 
 func acelerar_cabeza(cantidad: float) -> void:
 	velocidades[-1] += velocidades[-1].normalized() * cantidad
-
-
-func fijar_velocidad_cabeza(velocidad: Vector2) -> void:
-	velocidades[-1] = velocidad
 
 
 func frenar_cabeza(parte: float) -> void:
@@ -99,7 +93,7 @@ func _aplicar_giro(brazo: Vector2, delta: float, datos: ArmaDatos) -> void:
 
 func paso(ancla: Vector2, h: float, datos: ArmaDatos) -> void:
 	var ultimo := puntos.size() - 1
-	var tramo := (datos.largo + largo_extra) / ultimo
+	var tramo := datos.largo / ultimo
 	var freno_eslabon := exp(-datos.rozamiento_eslabones * h)
 	var freno_arma := exp(-datos.rozamiento * multiplicador_rozamiento / datos.peso * h)
 

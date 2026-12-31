@@ -90,11 +90,6 @@ func _tras_golpe(_golpe: Golpe, _objetivo: Golpeable) -> void:
 	pass
 
 
-## Hacia dónde apunta la hoja. Por defecto, sigue a la cadena.
-func _direccion_hoja() -> Vector2:
-	return _cadena.cabeza() - _cadena.puntos[maxi(0, _cadena.puntos.size() - 4)]
-
-
 func _actualizar_carga(delta: float) -> void:
 	_sin_pegar += delta
 	if _sin_pegar > datos.espera_carga:
@@ -102,7 +97,7 @@ func _actualizar_carga(delta: float) -> void:
 
 
 func _orientar(h: float) -> void:
-	var brazo := _direccion_hoja()
+	var brazo := _cadena.cabeza() - _cadena.puntos[maxi(0, _cadena.puntos.size() - 4)]
 	if brazo.length_squared() > 16.0:
 		_angulo = lerp_angle(_angulo, brazo.angle(), 1.0 - exp(-datos.giro_hoja * h))
 	_cabeza.global_position = _cadena.cabeza()

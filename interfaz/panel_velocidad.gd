@@ -17,6 +17,7 @@ func _process(_delta: float) -> void:
 	var arma := jugador.arma
 	_barra.value = arma.fuerza
 	_estado.text = "Dash: %d / %d" % [jugador.dashes, jugador.dashes_maximos()]
+	_estado.text += "    Movimiento: %d / %d" % [jugador.velocity.length(), jugador.datos.umbral_correr]
 	if arma.datos.carga_por_golpe > 0.0:
 		_estado.text += "    Carga: %d %%" % roundi(arma.carga * 100.0)
 	if arma.datos.color_por_fuerza:

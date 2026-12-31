@@ -60,5 +60,5 @@ layout_mode = 2
 theme_override_colors/font_outline_color = Color(0.11, 0.1, 0.125, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
-text = "Dash: Espacio o A    Andar: Shift
+text = "Dash: Espacio o A
 Cambiar de arma: Q / E o LB / RB"

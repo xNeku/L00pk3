@@ -31,9 +31,10 @@ func _init() -> void:
 		print("%-9s %6d %6d   %.3f" % [caso[0], r.media, r.pico, r.estiron])
 		_comprobar(r.estiron < 1.05, "%s: la cadena se estira" % caso[0])
 		_comprobar(is_finite(r.pico), "%s: la simulación explota" % caso[0])
-	_comprobar(recta.final < datos.velocidad_minima, "en línea recta no debería dañar")
-	_comprobar(circulos.media > datos.velocidad_minima, "en círculos debería dañar")
-	_comprobar(teclado.media > datos.velocidad_minima, "en círculos con teclado debería dañar")
+	_comprobar(datos.dano(datos.fuerza(0.0)) > 0, "parada también debe dañar")
+	_comprobar(circulos.media > recta.final * 2.0, "en círculos debería pegar bastante más que en recta")
+	_comprobar(teclado.media > recta.final * 2.0,
+			"en círculos con teclado debería pegar bastante más que en recta")
 	_comprobar(datos.dano(1.0) > datos.dano(0.5) and datos.dano(0.5) > datos.dano(0.0),
 			"más velocidad debe dar más daño")
 	print("FALLOS: %d" % _fallos if _fallos else "TODO BIEN")

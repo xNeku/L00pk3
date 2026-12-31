@@ -82,8 +82,6 @@ func _buscar_golpes(objetivos: Array[Node]) -> void:
 		if _esperas.get(objetivo.get_instance_id(), 0.0) > _reloj:
 			continue
 		var velocidad := _cadena.velocidad_cabeza() - objetivo.velocidad
-		if velocidad.length() < datos.velocidad_minima:
-			continue
 		_golpear(objetivo, contacto, velocidad)
 
 

@@ -30,8 +30,8 @@ extends Resource
 @export var giro_maximo := 9.0
 
 @export_group("Daño")
-## Por debajo de esta velocidad no daña.
-@export var velocidad_minima := 560.0
+## Cualquier contacto daña. Hasta esta velocidad hace el daño mínimo.
+@export var velocidad_minima := 250.0
 ## A partir de esta velocidad hace el daño máximo.
 @export var velocidad_maxima := 1900.0
 @export var dano_minimo := 5.0
